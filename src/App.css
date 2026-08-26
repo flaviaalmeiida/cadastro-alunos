@@ -1,0 +1,230 @@
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --border: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+/* Formulário Inteligente */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.form-group-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+}
+
+/* Botões */
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.btn-salvar { background: var(--primary); color: white; flex: 2; }
+.btn-salvar:hover { background: var(--primary-hover); }
+.btn-cancelar { background: #94a3b8; color: white; flex: 1; }
+
+/* Filtros e Cabeçalho da Lista */
+.listagem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contador {
+  background: #e0e7ff;
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.filtros-grid {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.input-busca { flex: 2; min-width: 200px; }
+.select-filtro { flex: 1; min-width: 150px; }
+
+/* Estrutura de Tabela Responsiva */
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+.aluno-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.aluno-email {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Badges de Status */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.aprovado { background-color: #dcfce7; color: var(--success); }
+.badge.reprovado { background-color: #fee2e2; color: var(--danger); }
+
+/* Ações */
+.acoes-botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-editar { background: #e2e8f0; color: #334155; padding: 6px 12px; font-size: 13px; }
+.btn-editar:hover { background: #cbd5e1; }
+.btn-excluir { background: #fee2e2; color: var(--danger); padding: 6px 12px; font-size: 13px; }
+.btn-excluir:hover { background: var(--danger); color: white; }
+
+.sem-dados {
+  text-align: center;
+  color: #64748b;
+  padding: 20px 0;
+}
+
+/* Query Responsiva para Celular (Tabela vira Cards) */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 8px;
+    background: #fafafa;
+  }
+  
+  td {
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    position: relative;
+    padding-left: 45%;
+    text-align: right;
+  }
+  
+  td:last-child { border-bottom: none; }
+
+  td:before {
+    position: absolute;
+    left: 12px;
+    width: 40%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: 600;
+    content: attr(data-label);
+  }
+
+  .acoes-botoes {
+    justify-content: flex-end;
+  }
+}
